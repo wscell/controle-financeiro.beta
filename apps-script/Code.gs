@@ -2,7 +2,7 @@
  * Controle Financeiro — ponte entre o PWA e a planilha Google.
  *
  * COMO USAR (resumo; passo a passo completo no README do pacote):
- * 1. Abra a planilha "Controle Financeiro - Wallace".
+ * 1. Abra a planilha "Controle Financeiro".
  * 2. Menu Extensões > Apps Script.
  * 3. Apague o código que estiver lá e cole TODO este arquivo.
  * 4. Troque TROQUE_ESTA_CHAVE abaixo por uma chave secreta sua

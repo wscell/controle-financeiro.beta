@@ -86,7 +86,7 @@ nav button.on{background:var(--card2);color:var(--text);font-weight:700}
   <form id="loginForm">
     <div id="nameWrap">
       <label for="name">Nome</label>
-      <input id="name" autocomplete="name" placeholder="Seu nome (ex.: Wallace)">
+      <input id="name" autocomplete="name" placeholder="Seu nome">
     </div>
     <label for="email">E-mail</label>
     <input id="email" type="email" autocomplete="email" placeholder="Seu e-mail" required>
@@ -101,21 +101,21 @@ nav button.on{background:var(--card2);color:var(--text);font-weight:700}
 
 <main id="appView" class="wrap hidden">
   <header>
-    <div><h1>Olá, <span id="who">Wallace</span></h1><small id="syncInfo">Controle Financeiro</small></div>
+    <div><h1>Olá, <span id="who"></span></h1><small id="syncInfo">Controle Financeiro</small></div>
     <span style="display:flex;gap:8px;align-items:center"><button class="chip" id="eyeBtn" title="Ocultar valores">👁</button><button class="chip" id="refreshBtn" title="Sincronizar com a planilha">↻ Atualizar</button><span class="pill" id="netPill">Online</span></span>
   </header>
 
   <section data-tab="inicio">
     <div class="hero">
-      <div class="label" id="heroLabel">Sobra estimada de janeiro</div>
-      <div class="value" id="surplus">R$ 2.692,51</div>
-      <div class="sub" id="heroSub">Receita prevista R$ 9.113,43 · mês atípico (auxílio creche atrasado)</div>
+      <div class="label" id="heroLabel">Sobra estimada do mês</div>
+      <div class="value" id="surplus">R$ 0,00</div>
+      <div class="sub" id="heroSub">Configure a sincronização em Ajustes</div>
     </div>
     <div class="grid">
-      <div class="card"><div class="t">Faturas dos cartões</div><div class="v" id="cardsTotal">R$ 5.525,36</div><div class="s">Itaú + Nubank + PicPay</div></div>
-      <div class="card"><div class="t">Fixas fora da fatura</div><div class="v" id="fixedOutside">R$ 198,00</div><div class="s">Internet, jiu-jitsu e curso PRF</div></div>
-      <div class="card"><div class="t">Dízimo</div><div class="v" id="tithe">R$ 697,56</div><div class="s">10% do soldo + ADs</div></div>
-      <div class="card"><div class="t" id="revenueLabel">Receita de janeiro</div><div class="v" id="revenue">R$ 9.113,43</div><div class="s">Previsão da simulação</div></div>
+      <div class="card"><div class="t">Faturas dos cartões</div><div class="v" id="cardsTotal">R$ 0,00</div><div class="s">Soma dos cartões</div></div>
+      <div class="card"><div class="t">Fixas fora da fatura</div><div class="v" id="fixedOutside">R$ 0,00</div><div class="s">Contas fora da fatura</div></div>
+      <div class="card"><div class="t">Dízimo</div><div class="v" id="tithe">R$ 0,00</div><div class="s">10% do soldo + ADs</div></div>
+      <div class="card"><div class="t" id="revenueLabel">Receita do mês</div><div class="v" id="revenue">R$ 0,00</div><div class="s">Valor informado do mês</div></div>
     </div>
     <h2>Faturas</h2>
     <div class="card" id="invoices"></div>
@@ -152,7 +152,7 @@ nav button.on{background:var(--card2);color:var(--text);font-weight:700}
       <input id="syncKey" type="password" placeholder="A chave que você definiu no script" autocomplete="off">
       <button class="btn" id="syncSaveBtn" type="button">Salvar e sincronizar</button>
       <div class="queue" id="syncStatus" style="color:var(--muted)"></div>
-      <p class="note">A URL e a chave ficam salvas só neste aparelho. Sem sincronização configurada, o app mostra o retrato de 24/12/2026. O passo a passo para criar o Apps Script está no README do pacote.</p>
+      <p class="note">A URL e a chave ficam salvas só neste aparelho. Sem sincronização configurada, o app mostra valores zerados. O passo a passo para criar o Apps Script está no README do pacote.</p>
     </div>
     <button class="btn ghost" id="installBtn">Instalar app</button>
     <button class="btn ghost" id="logoutBtn">Sair</button>
@@ -190,28 +190,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let ocultar=store.get("cf_ocultar",false);
 const BRL=v=>ocultar?"R$ ••••":v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const BASE={
-  surplus:2692.51, revenue:9113.43, fixedOutside:198.00, tithe:697.56,
-  cards:[
-    {name:"Itaú Latam Pass",key:"Cartão Itaú",amount:4674.48,due:"Vence 09/01"},
-    {name:"Nubank",key:"Cartão Nubank",amount:532.34,due:"Vence dia 10"},
-    {name:"PicPay",key:"Cartão PicPay",amount:318.54,due:"Vence dia 10"}
-  ],
-  categories:[
-    ["Mercado",1228.28],["Outros",902.05],["Combustível",442.60],
-    ["Manutenção de veículos",321.30],["Moradia",312.76],
-    ["Jiu-jitsu e esporte",205.11],["Saúde",163.65],["Bebê e família",158.00],
-    ["Lazer",142.22],["Faculdade",98.98],["Estudos PRF",38.00]
-  ],
-  fixed:[
-    ["Internet",100,false],["Jiu-jitsu",60,false],["Curso PRF (Pix)",38,false],
-    ["Celular TIM",60,true],["Plano de saúde da filha",100,true],
-    ["Faculdade Unicive",98.98,true],["Energia (Light)",312.76,true]
-  ],
-  entries:[
-    {desc:"Padaria",cat:"Mercado",pay:"Cartão Itaú",who:"Wallace",value:36.00,date:"23/12/2026"},
-    {desc:"Picolé",cat:"Lazer",pay:"Cartão Itaú",who:"Wallace",value:50.00,date:"23/12/2026"},
-    {desc:"Curso PRF — dezembro",cat:"Estudos PRF",pay:"Pix",who:"Wallace",value:38.00,date:"22/12/2026"}
-  ]
+  surplus:0, revenue:0, fixedOutside:0, tithe:0, mes:"", obs:"", historico:[],
+  cards:[], categories:[], fixed:[], entries:[]
 };
 const store={
   get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -251,13 +231,13 @@ function normalizarDados(d){
     categories:(d.categorias||[]).map(c=>[c.nome,c.valor||0]),
     fixed:(d.contasFixas||[]).map(c=>[c.nome,c.valor,c.dentroDaFatura]),
     entries:(d.lancamentos||[]).map(l=>({desc:l.descricao,cat:l.categoria,pay:payLabel(l.forma),
-      who:l.responsavel||"Wallace",value:l.valor||0,date:fmtDate(l.data),tipo:l.tipo||"Despesa",iso:l.data||""}))
+      who:l.responsavel||"",value:l.valor||0,date:fmtDate(l.data),tipo:l.tipo||"Despesa",iso:l.data||""}))
       .sort((a,b)=>String(b.iso).localeCompare(String(a.iso)))
   };
 }
 function syncStatus(msg){const el=$("#syncStatus");if(el)el.textContent=msg||""}
 function syncInfoText(){
-  if(!syncCfg.url) return "Controle Financeiro · retrato de 24/12/2026 (sem sincronização)";
+  if(!syncCfg.url) return "Controle Financeiro · sem sincronização";
   if(lastSync) return "Controle Financeiro · sincronizado "+new Date(lastSync).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
   return "Controle Financeiro · sincronização configurada";
 }

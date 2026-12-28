@@ -1,7 +1,7 @@
 # Controle Financeiro — PWA com sincronização com a planilha
 
 App instalável (PWA) do controle financeiro, sincronizado de verdade com a
-planilha **Controle Financeiro - Wallace** do Google Planilhas: sobra do mês,
+planilha **Controle Financeiro** do Google Planilhas: sobra do mês,
 faturas, categorias, contas fixas e **todos os lançamentos** (incluindo os da
 esposa e do pai) vêm da planilha, e os lançamentos feitos no app são gravados
 nela.
@@ -14,7 +14,7 @@ na sua conta Google. Você faz a configuração abaixo **uma única vez**.
 ## Passo a passo da sincronização (uma vez só)
 
 ### 1. Criar o script na planilha
-1. Abra a planilha **Controle Financeiro - Wallace** no Google Planilhas
+1. Abra a planilha **Controle Financeiro** no Google Planilhas
    (pelo computador é mais fácil).
 2. Menu **Extensões → Apps Script**. Vai abrir o editor de scripts.
 3. Apague todo o código que estiver lá (geralmente um `function myFunction()`).
@@ -86,8 +86,7 @@ celular e tocar em **Instalar app** (ou menu ⋮ → Instalar app).
   URL **e** a chave consegue ler e gravar lançamentos. Não compartilhe os
   dois juntos. Se desconfiar que vazou, troque a chave no script (passo 1.5),
   publique nova versão e atualize a chave no app.
-- **Dados no arquivo**: sem sincronização configurada, o app mostra um retrato
-  dos valores de 24/12/2026 que está dentro do `index.html`. Quem tiver o link
-  do app e conhecimento técnico consegue ler esse retrato — por isso hospede
-  num endereço só seu e não compartilhe o link.
+- **Dados no arquivo**: o app não carrega nenhum dado financeiro dentro do
+  código. Sem sincronização configurada, ele mostra valores zerados; os dados
+  de verdade só aparecem depois de configurar a URL e a chave em Ajustes.
 - A URL e a chave ficam salvas só no navegador do seu aparelho.
