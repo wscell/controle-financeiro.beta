@@ -187,15 +187,15 @@ nav button.on{background:var(--card2);color:var(--text);font-weight:700}
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+};
 let ocultar=store.get("cf_ocultar",false);
 const BRL=v=>ocultar?"R$ ••••":v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const BASE={
   surplus:0, revenue:0, fixedOutside:0, tithe:0, mes:"", obs:"", historico:[],
   cards:[], categories:[], fixed:[], entries:[]
-};
-const store={
-  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){localStorage.setItem(k,JSON.stringify(v))}
 };
 // Fila de lançamentos ainda não enviados à planilha (offline ou sem sync).
 // Migra uma única vez os lançamentos locais da versão anterior.
