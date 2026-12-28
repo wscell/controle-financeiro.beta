@@ -267,9 +267,19 @@ function aplicarDados(dados){
 let syncing=false;
 async function sincronizar(mostrarErro){
   if(syncing) return;
-  if(!syncCfg.url||!syncCfg.key){syncStatus("Configure a URL e a chave para sincronizar com a planilha.");return}
-  if(!navigator.onLine){syncStatus("Sem internet: mostrando a última sincronização.");return}
+  if(!syncCfg.url||!syncCfg.key){
+    syncStatus("Configure a URL e a chave para sincronizar com a planilha.");
+    if(mostrarErro) alert("Pra atualizar, primeiro configure a sincronização em Ajustes: cole a URL do Apps Script e a chave secreta.");
+    return;
+  }
+  if(!navigator.onLine){
+    syncStatus("Sem internet: mostrando a última sincronização.");
+    if(mostrarErro) alert("Sem internet no momento. Mostrando a última sincronização.");
+    return;
+  }
   syncing=true; syncStatus("Sincronizando com a planilha…");
+  const btn=$("#refreshBtn"); const rotulo=btn.textContent;
+  btn.textContent="↻ Atualizando…"; btn.disabled=true;
   try{
     while(localEntries.length){
       const dados=await enviarLancamento(localEntries[localEntries.length-1]);
@@ -281,7 +291,11 @@ async function sincronizar(mostrarErro){
   }catch(err){
     syncStatus("Não consegui sincronizar: "+err.message);
     if(mostrarErro) alert("Não consegui sincronizar com a planilha.\n\n"+err.message+"\n\nConfira a URL e a chave em Ajustes.");
-  }finally{syncing=false;render()}
+  }finally{
+    syncing=false;
+    const btn=$("#refreshBtn"); btn.textContent="↻ Atualizar"; btn.disabled=false;
+    render();
+  }
 }
 let filter="Todos";
 async function hash(text){
